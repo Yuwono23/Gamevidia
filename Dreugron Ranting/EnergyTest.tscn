@@ -82,19 +82,19 @@ deployment_manager = NodePath("../../../DeploymentManager")
 custom_minimum_size = Vector2(70, 100)
 layout_mode = 2
 script = ExtResource("3_n5cns")
-unit_data = ExtResource("6_cw5yg")
+unit_data = ExtResource("8_ghyn7")
 deployment_manager = NodePath("../../../DeploymentManager")
 
 [node name="Button3" type="Button" parent="UI/HBoxContainer" unique_id=1242135440 node_paths=PackedStringArray("deployment_manager")]
 custom_minimum_size = Vector2(70, 100)
 layout_mode = 2
 script = ExtResource("3_n5cns")
-unit_data = ExtResource("7_id1yv")
+unit_data = ExtResource("6_cw5yg")
 deployment_manager = NodePath("../../../DeploymentManager")
 
 [node name="Button4" type="Button" parent="UI/HBoxContainer" unique_id=1706530741 node_paths=PackedStringArray("deployment_manager")]
 custom_minimum_size = Vector2(70, 100)
 layout_mode = 2
 script = ExtResource("3_n5cns")
-unit_data = ExtResource("8_ghyn7")
+unit_data = ExtResource("7_id1yv")
 deployment_manager = NodePath("../../../DeploymentManager")

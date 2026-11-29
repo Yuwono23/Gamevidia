@@ -3,12 +3,20 @@ extends Node2D
 
 signal unit_deployed(unit: Node2D, data: UnitData)
 signal deployment_failed(data: UnitData, reason: String)
+signal deployment_queued(data: UnitData)
+signal queue_changed(queue: Array[UnitData])
 
 @export var spawn_point: Node2D
 @export var unit_container: Node2D
 @export var defense_lines: Array[DefenseLine] = []
 
 var _cooldowns: Dictionary = {}
+var _queue: Array[UnitData] = []
+
+func _ready() -> void:
+	for line in defense_lines:
+		if line != null:
+			line.occupancy_changed.connect(_on_line_occupancy_changed)
 
 func _process(delta: float) -> void:
 	for key in _cooldowns.keys():
@@ -33,6 +41,41 @@ func line_for_unit(data: UnitData) -> DefenseLine:
 			return line
 	return null
 
+# --- queue API ---
+
+func get_queue() -> Array[UnitData]:
+	return _queue.duplicate()
+
+func queue_size() -> int:
+	return _queue.size()
+
+func count_queued(data: UnitData) -> int:
+	var n := 0
+	for d in _queue:
+		if d == data:
+			n += 1
+	return n
+
+func clear_queue() -> void:
+	if _queue.is_empty():
+		return
+	var refund := 0.0
+	for data in _queue:
+		refund += data.cost
+	EnergyManager.add_energy(refund)
+	_queue.clear()
+	queue_changed.emit(_queue.duplicate())
+
+func cancel_queued_at(index: int) -> void:
+	if index < 0 or index >= _queue.size():
+		return
+	var data := _queue[index]
+	EnergyManager.add_energy(data.cost)
+	_queue.remove_at(index)
+	queue_changed.emit(_queue.duplicate())
+
+# --- deployment ---
+
 func try_deploy(data: UnitData) -> bool:
 	if data == null or data.unit_scene == null:
 		push_error("try_deploy: UnitData or unit_scene missing")
@@ -46,13 +89,23 @@ func try_deploy(data: UnitData) -> bool:
 		push_error("No defense line configured for role: %s" % data.role)
 		deployment_failed.emit(data, "no_line")
 		return false
-	if not line.has_free_slot():
-		deployment_failed.emit(data, "line_full")
-		return false
 	if not EnergyManager.spend(data.cost):
 		deployment_failed.emit(data, "not_enough_energy")
 		return false
 
+	# Energy spent and cooldown committed regardless of queue vs immediate.
+	_cooldowns[data] = data.cooldown
+
+	if not line.has_free_slot():
+		_queue.append(data)
+		queue_changed.emit(_queue.duplicate())
+		deployment_queued.emit(data)
+		return true
+
+	_spawn_unit(data, line)
+	return true
+
+func _spawn_unit(data: UnitData, line: DefenseLine) -> void:
 	var unit := data.unit_scene.instantiate()
 	var target_parent: Node = unit_container if unit_container != null else get_parent()
 	target_parent.add_child(unit)
@@ -66,6 +119,26 @@ func try_deploy(data: UnitData) -> bool:
 	else:
 		push_warning("Deployed unit is not a UnitBase: %s" % unit)
 
-	_cooldowns[data] = data.cooldown
 	unit_deployed.emit(unit, data)
-	return true
+
+# --- queue processing ---
+
+func _on_line_occupancy_changed(_occupied: int, _capacity: int) -> void:
+	# Deferred so we don't recurse when _spawn_unit reserves a slot.
+	_process_queue.call_deferred()
+
+func _process_queue() -> void:
+	if _queue.is_empty():
+		return
+	var remaining: Array[UnitData] = []
+	var deployed := 0
+	for data in _queue:
+		var line := line_for_unit(data)
+		if line != null and line.has_free_slot():
+			_spawn_unit(data, line)
+			deployed += 1
+		else:
+			remaining.append(data)
+	if deployed > 0:
+		_queue = remaining
+		queue_changed.emit(_queue.duplicate())

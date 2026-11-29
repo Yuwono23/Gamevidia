@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dubh3ujqj4rcf" path="res://Dreugron Ranting/Scripts/CombatUnit.gd" id="1_ddjmq"]
 [ext_resource type="Texture2D" uid="uid://rnbbn3r3s8wv" path="res://Dreugron Ranting/Asset/OrangMagis.png" id="2_ddjmq"]
 
-[node name="Knight" type="Node2D" unique_id=857036524]
+[node name="Mage" type="Node2D" unique_id=857036524]
 script = ExtResource("1_ddjmq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]

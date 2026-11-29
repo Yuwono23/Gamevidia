@@ -8,3 +8,4 @@ extends Resource
 @export var cooldown: float = 2.0
 @export var role: StringName = &"melee"
 @export var hold_offset: float = 0.0
+@export var max_health: float = 100.0

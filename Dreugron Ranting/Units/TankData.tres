@@ -5,5 +5,6 @@
 
 [resource]
 script = ExtResource("1_og6d2")
+display_name = "Tank"
 unit_scene = ExtResource("2_8nbl4")
 metadata/_custom_type_script = "uid://dqkh2ymhdawp2"

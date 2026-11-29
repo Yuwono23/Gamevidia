@@ -94,7 +94,7 @@ func try_deploy(data: UnitData) -> bool:
 		return false
 
 	# Energy spent and cooldown committed regardless of queue vs immediate.
-	_cooldowns[data] = data.cooldown
+	
 
 	if not line.has_free_slot():
 		_queue.append(data)
@@ -106,6 +106,7 @@ func try_deploy(data: UnitData) -> bool:
 	return true
 
 func _spawn_unit(data: UnitData, line: DefenseLine) -> void:
+	_cooldowns[data] = data.cooldown
 	var unit := data.unit_scene.instantiate()
 	var target_parent: Node = unit_container if unit_container != null else get_parent()
 	target_parent.add_child(unit)

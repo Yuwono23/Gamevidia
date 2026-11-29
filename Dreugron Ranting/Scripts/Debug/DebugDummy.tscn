@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://23kj46cl45ag"]
+
+[ext_resource type="Script" uid="uid://rxm8b88tuabo" path="res://Dreugron Ranting/Scripts/Debug/DebugDummy.gd" id="1_d0d01"]
+
+[node name="DebugDummy" type="Node2D" unique_id=904880478]
+script = ExtResource("1_d0d01")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=853770125]
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-16, -48, 16, -48, 16, 0, -16, 0)

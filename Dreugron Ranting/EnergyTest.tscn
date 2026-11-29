@@ -10,6 +10,8 @@
 [ext_resource type="Resource" uid="uid://d0yfqx2y31jdc" path="res://Dreugron Ranting/Units/MageData.tres" id="6_cw5yg"]
 [ext_resource type="Resource" uid="uid://baon8bkw4jdqq" path="res://Dreugron Ranting/Units/TankData.tres" id="7_id1yv"]
 [ext_resource type="Resource" uid="uid://c7h6bbe1hhvnx" path="res://Dreugron Ranting/Units/ArcherData.tres" id="8_ghyn7"]
+[ext_resource type="Script" uid="uid://hgu8io3c27ou" path="res://Dreugron Ranting/Scripts/Debug/DebugControls.gd" id="11_1okog"]
+[ext_resource type="PackedScene" uid="uid://23kj46cl45ag" path="res://Dreugron Ranting/Scripts/Debug/DebugDummy.tscn" id="12_xlwo6"]
 
 [node name="Node2D" type="Node2D" unique_id=131560997]
 
@@ -98,3 +100,12 @@ layout_mode = 2
 script = ExtResource("3_n5cns")
 unit_data = ExtResource("7_id1yv")
 deployment_manager = NodePath("../../../DeploymentManager")
+
+[node name="Debug" type="Node" parent="." unique_id=1353462605 node_paths=PackedStringArray("dummy_spawn", "dummy_parent")]
+script = ExtResource("11_1okog")
+dummy_scene = ExtResource("12_xlwo6")
+dummy_spawn = NodePath("Marker2D")
+dummy_parent = NodePath("../UnitContainer")
+
+[node name="Marker2D" type="Marker2D" parent="Debug" unique_id=135215410]
+position = Vector2(1024, 408)

@@ -6,9 +6,9 @@ signal deployment_failed(data: UnitData, reason: String)
 
 @export var spawn_point: Node2D
 @export var unit_container: Node2D
-@export var defense_line: DefenseLine
+@export var defense_lines: Array[DefenseLine] = []
 
-var _cooldowns: Dictionary = {}   # UnitData -> seconds remaining
+var _cooldowns: Dictionary = {}
 
 func _process(delta: float) -> void:
 	for key in _cooldowns.keys():
@@ -25,6 +25,14 @@ func cooldown_fraction(data: UnitData) -> float:
 		return 0.0
 	return cooldown_remaining(data) / data.cooldown
 
+func line_for_unit(data: UnitData) -> DefenseLine:
+	if data == null:
+		return null
+	for line in defense_lines:
+		if line != null and line.role == data.role:
+			return line
+	return null
+
 func try_deploy(data: UnitData) -> bool:
 	if data == null or data.unit_scene == null:
 		push_error("try_deploy: UnitData or unit_scene missing")
@@ -32,7 +40,13 @@ func try_deploy(data: UnitData) -> bool:
 	if is_on_cooldown(data):
 		deployment_failed.emit(data, "on_cooldown")
 		return false
-	if defense_line != null and not defense_line.has_free_slot():
+
+	var line := line_for_unit(data)
+	if line == null:
+		push_error("No defense line configured for role: %s" % data.role)
+		deployment_failed.emit(data, "no_line")
+		return false
+	if not line.has_free_slot():
 		deployment_failed.emit(data, "line_full")
 		return false
 	if not EnergyManager.spend(data.cost):
@@ -43,28 +57,14 @@ func try_deploy(data: UnitData) -> bool:
 	var target_parent: Node = unit_container if unit_container != null else get_parent()
 	target_parent.add_child(unit)
 
-	var spawn_pos: Vector2 = spawn_point.global_position
-	if unit is Node2D:
-		unit.global_position = spawn_pos
+	if spawn_point != null and unit is Node2D:
+		unit.global_position = spawn_point.global_position
 
-	print("=== DEPLOY ===")
-	print("unit: ", unit, " | is UnitBase: ", unit is UnitBase)
-	print("defense_line: ", defense_line)
-	print("data: ", data, " | has hold_offset: ", data != null and "hold_offset" in data)
-
-	if defense_line != null and unit is UnitBase:
-		var slot := defense_line.reserve_slot(unit)
-		# ── THIS is the defensive line ──
-		var offset: float = data.hold_offset if "hold_offset" in data else 0.0
-		var target_pos := defense_line.slot_position(slot, offset)
-		print("slot: ", slot, " | offset: ", offset, " | target_pos: ", target_pos)
-		unit.setup(defense_line, slot, target_pos, data)
-	elif unit is UnitBase and spawn_point != null:
-		var fallback_target := spawn_pos + Vector2(300.0, 0.0)
-		print("FALLBACK branch — target: ", fallback_target)
-		unit.setup(null, -1, fallback_target, data)
+	if unit is UnitBase:
+		var slot := line.reserve_slot(unit)
+		unit.setup(line, slot, line.slot_position(slot, data.hold_offset), data)
 	else:
-		print("NEITHER branch ran — unit is not a UnitBase!")
+		push_warning("Deployed unit is not a UnitBase: %s" % unit)
 
 	_cooldowns[data] = data.cooldown
 	unit_deployed.emit(unit, data)

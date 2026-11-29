@@ -7,4 +7,5 @@
 script = ExtResource("1_6cqpy")
 display_name = "Archer"
 unit_scene = ExtResource("2_apfld")
+role = &"ranged"
 metadata/_custom_type_script = "uid://dqkh2ymhdawp2"

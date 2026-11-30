@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://c76phk6dl80hc"]
+
+[ext_resource type="Script" uid="uid://csjiml50coshk" path="res://Dreugron Ranting/Scripts/DefenseLine.gd" id="3_xgygj"]
+[ext_resource type="Script" uid="uid://suimknmwbgfc" path="res://Dreugron Ranting/Scripts/DeploymentManager.gd" id="4_ccieh"]
+[ext_resource type="Script" uid="uid://bwanr7wq43384" path="res://Dreugron Ranting/Scripts/energy_bar.gd" id="5_krqgf"]
+[ext_resource type="Script" uid="uid://cisb8yvmdu6rb" path="res://Dreugron Ranting/Scripts/DeployButton.gd" id="6_c221c"]
+[ext_resource type="Resource" uid="uid://dsjmswv6xgt6x" path="res://Dreugron Ranting/Units/KnightData.tres" id="7_v7vi0"]
+[ext_resource type="Resource" uid="uid://c7h6bbe1hhvnx" path="res://Dreugron Ranting/Units/ArcherData.tres" id="8_fygin"]
+[ext_resource type="Resource" uid="uid://d0yfqx2y31jdc" path="res://Dreugron Ranting/Units/MageData.tres" id="9_0ndts"]
+[ext_resource type="Resource" uid="uid://baon8bkw4jdqq" path="res://Dreugron Ranting/Units/TankData.tres" id="10_q8xnc"]
+[ext_resource type="Script" uid="uid://hgu8io3c27ou" path="res://Dreugron Ranting/Scripts/Debug/DebugControls.gd" id="11_hi0if"]
+[ext_resource type="PackedScene" uid="uid://23kj46cl45ag" path="res://Dreugron Ranting/Scripts/Debug/DebugDummy.tscn" id="12_sqcw7"]
+
+[node name="Node2D" type="Node2D" unique_id=131560997]
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=957330026]
+
+[node name="UnitContainer" type="Node2D" parent="." unique_id=269813047]
+y_sort_enabled = true
+
+[node name="DefenseLine" type="Node2D" parent="." unique_id=440993629]
+visible = false
+script = ExtResource("3_xgygj")
+front_x = 500.0
+units_per_rank = 5
+rank_spacing = 50.0
+max_ranks = 5
+
+[node name="DefenseLine2" type="Node2D" parent="." unique_id=1843489420]
+visible = false
+script = ExtResource("3_xgygj")
+role = &"ranged"
+front_x = 150.0
+units_per_rank = 6
+rank_spacing = 30.0
+max_ranks = 3
+
+[node name="DeploymentManager" type="Node2D" parent="." unique_id=680178493 node_paths=PackedStringArray("spawn_point", "unit_container", "defense_lines")]
+script = ExtResource("4_ccieh")
+spawn_point = NodePath("../SpawnPoint")
+unit_container = NodePath("../UnitContainer")
+defense_lines = [NodePath("../DefenseLine"), NodePath("../DefenseLine2")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=643801896]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=1352371048]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 960.0
+offset_right = -640.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnergyBar" type="ProgressBar" parent="UI/HBoxContainer" unique_id=231374268]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+script = ExtResource("5_krqgf")
+
+[node name="Button" type="Button" parent="UI/HBoxContainer" unique_id=1391109483 node_paths=PackedStringArray("deployment_manager")]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+script = ExtResource("6_c221c")
+unit_data = ExtResource("7_v7vi0")
+deployment_manager = NodePath("../../../DeploymentManager")
+
+[node name="Button2" type="Button" parent="UI/HBoxContainer" unique_id=936398660 node_paths=PackedStringArray("deployment_manager")]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+script = ExtResource("6_c221c")
+unit_data = ExtResource("8_fygin")
+deployment_manager = NodePath("../../../DeploymentManager")
+
+[node name="Button3" type="Button" parent="UI/HBoxContainer" unique_id=1242135440 node_paths=PackedStringArray("deployment_manager")]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+script = ExtResource("6_c221c")
+unit_data = ExtResource("9_0ndts")
+deployment_manager = NodePath("../../../DeploymentManager")
+
+[node name="Button4" type="Button" parent="UI/HBoxContainer" unique_id=1706530741 node_paths=PackedStringArray("deployment_manager")]
+custom_minimum_size = Vector2(70, 100)
+layout_mode = 2
+script = ExtResource("6_c221c")
+unit_data = ExtResource("10_q8xnc")
+deployment_manager = NodePath("../../../DeploymentManager")
+
+[node name="Debug" type="Node" parent="." unique_id=1353462605 node_paths=PackedStringArray("dummy_spawn", "dummy_parent")]
+script = ExtResource("11_hi0if")
+dummy_scene = ExtResource("12_sqcw7")
+dummy_spawn = NodePath("Marker2D")
+dummy_parent = NodePath("../UnitContainer")
+
+[node name="Marker2D" type="Marker2D" parent="Debug" unique_id=135215410]
+position = Vector2(1504, 0)

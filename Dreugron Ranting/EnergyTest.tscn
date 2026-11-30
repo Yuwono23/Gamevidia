@@ -16,19 +16,20 @@
 [node name="Node2D" type="Node2D" unique_id=131560997]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=353009630]
-position = Vector2(576, 328)
+position = Vector2(959.5, 545.5)
+scale = Vector2(1.6646447, 1.6692308)
 texture = ExtResource("1_id1yv")
 
 [node name="Castle" type="Sprite2D" parent="." unique_id=1845482203]
-position = Vector2(8, 344)
+position = Vector2(64, 648)
 texture = ExtResource("2_ghyn7")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=957330026]
-position = Vector2(128, 408)
+position = Vector2(162, 730)
 
 [node name="UnitContainer" type="Node2D" parent="." unique_id=269813047]
 y_sort_enabled = true
-position = Vector2(128, 408)
+position = Vector2(162, 730)
 
 [node name="DefenseLine" type="Node2D" parent="." unique_id=440993629]
 visible = false
@@ -62,7 +63,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = 528.0
+offset_top = 960.0
 offset_right = -640.0
 offset_bottom = -20.0
 grow_horizontal = 2

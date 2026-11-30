@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://blaje2h81fkns" path="res://resources/enemy/bruteEnemyData.tres" id="5_7q04w"]
 [ext_resource type="Resource" uid="uid://bwb70ijxchrl6" path="res://resources/enemy/rangedEnemyData.tres" id="6_j2exm"]
 [ext_resource type="Texture2D" uid="uid://cjlgrd4p3fpxl" path="res://assets/WhatsApp Image 2026-11-29 at 16.14.55.jpeg" id="10_cls5m"]
+[ext_resource type="PackedScene" uid="uid://c76phk6dl80hc" path="res://Dreugron Ranting/MergeTest.tscn" id="10_gy6ye"]
 
 [node name="MainBattle" type="Node2D" unique_id=872760843]
 script = ExtResource("1_86dxt")
@@ -43,6 +44,9 @@ y_sort_enabled = true
 
 [node name="playerCastle" parent="ySortEntities" unique_id=1536015050 instance=ExtResource("1_4ng6n")]
 position = Vector2(418, 662)
+
+[node name="Node2D" parent="ySortEntities" unique_id=131560997 instance=ExtResource("10_gy6ye")]
+position = Vector2(808, 800)
 
 [node name="targetReticle" type="Node2D" parent="." unique_id=66942199]
 visible = false
@@ -99,12 +103,13 @@ color = Color(0, 0, 0, 0.4392157)
 
 [node name="arrowRainButton" type="Button" parent="uiLayer/hudRoot" unique_id=913993544]
 layout_mode = 0
-offset_left = 116.0
-offset_top = 923.0
-offset_right = 276.0
-offset_bottom = 1083.0
+offset_left = 520.0
+offset_top = 912.0
+offset_right = 680.0
+offset_bottom = 1072.0
 
 [node name="arrowRainCooldownBar" type="ProgressBar" parent="uiLayer/hudRoot/arrowRainButton" unique_id=1750456852]
+visible = false
 layout_mode = 0
 offset_right = 160.0
 offset_bottom = 160.0
@@ -112,6 +117,7 @@ mouse_filter = 2
 show_percentage = false
 
 [node name="cooldownLabel" type="Label" parent="uiLayer/hudRoot/arrowRainButton" unique_id=909506539]
+visible = false
 layout_mode = 0
 offset_left = 13.0
 offset_top = -34.0

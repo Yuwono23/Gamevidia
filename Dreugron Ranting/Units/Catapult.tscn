@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bl4n81e4h3008"]
+
+[ext_resource type="Script" uid="uid://dubh3ujqj4rcf" path="res://Dreugron Ranting/Scripts/CombatUnit.gd" id="1_cjyx1"]
+[ext_resource type="PackedScene" uid="uid://jrk3refuxqbo" path="res://Dreugron Ranting/Projectiles/Ball.tscn" id="2_cjyx1"]
+[ext_resource type="Texture2D" uid="uid://bleaocjhq4u3d" path="res://Dreugron Ranting/Asset/Catapult.png" id="3_cjyx1"]
+
+[node name="Catapult" type="Node2D" unique_id=857036524 node_paths=PackedStringArray("muzzle_marker")]
+script = ExtResource("1_cjyx1")
+attack_range = 1000.0
+attack_interval = 7.0
+damage = 50.0
+projectile_scene = ExtResource("2_cjyx1")
+muzzle_marker = NodePath("Marker2D")
+hide_health_bar_when_full = false
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
+position = Vector2(0, -64)
+scale = Vector2(0.55724674, 0.5151904)
+texture = ExtResource("3_cjyx1")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=246574306]
+position = Vector2(-32, -160)

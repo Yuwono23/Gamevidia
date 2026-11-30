@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://jrk3refuxqbo"]
 
-[ext_resource type="Script" uid="uid://cl7keu1b3usdv" path="res://Dreugron Ranting/Scripts/Projectile/AoeProjectile.gd" id="1_gwfov"]
+[ext_resource type="Script" uid="uid://dn6n2r5sjclwu" path="res://Dreugron Ranting/Scripts/Projectile/LobbingProjectile.gd" id="1_gwfov"]
 
-[node name="Fireball" type="Node2D" unique_id=1774598827]
+[node name="Ball" type="Node2D" unique_id=1774598827]
 script = ExtResource("1_gwfov")
+travel_time = 1.5
+arc_height = 400.0
+explosion_radius = 150.0
+explosion_color = Color(0.43554834, 0.23472524, 3.85046e-07, 0.8117647)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1585076374]
-offset_top = -8.0
-offset_right = 32.0
-color = Color(1, 1, 0, 1)
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1612160834]
+position = Vector2(0, -3.4285717)
+scale = Vector2(1, 0.85714287)
+polygon = PackedVector2Array(-8, -24, -24, -8, -24, 16, -8, 32, 0.13694763, 32, 8, 32, 24, 16, 24, -8, 8, -24)

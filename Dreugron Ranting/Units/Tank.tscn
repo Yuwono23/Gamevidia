@@ -8,6 +8,6 @@ script = ExtResource("1_0in5t")
 attack_range = 60.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
-position = Vector2(8, -40)
-scale = Vector2(0.367, 0.336)
+position = Vector2(8, -80)
+scale = Vector2(0.7013856, 0.6421404)
 texture = ExtResource("2_0in5t")

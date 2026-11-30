@@ -11,6 +11,6 @@ chase_range = 90.0
 show_chase_telegraph = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
-position = Vector2(0, -16)
-scale = Vector2(0.212, 0.196)
+position = Vector2(-8.000001, -48)
+scale = Vector2(0.49921513, 0.4615385)
 texture = ExtResource("2_5jdfh")

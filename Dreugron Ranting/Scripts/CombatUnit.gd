@@ -16,6 +16,12 @@ enum TargetPriority {
 @export var y_tiebreak_weight: float = 0.1
 @export var engage_while_walking: bool = true
 
+# --- NEW: Muzzle Marker ---
+@export_group("Projectile")
+## Assign a Marker2D here to spawn projectiles from a specific point (e.g. a bow).
+## If left empty, projectiles spawn from the unit's center.
+@export var muzzle_marker: Node2D = null
+
 @export_group("Targeting")
 @export var target_priority: TargetPriority = TargetPriority.CLOSEST
 @export var priority_base_x: float = 0.0
@@ -133,13 +139,19 @@ func _attack(target: Node2D) -> void:
 			target.take_damage(damage)
 		return
 		
-	# --- FIXED PROJECTILE SPAWN LOGIC ---
 	var p := projectile_scene.instantiate()
-	get_parent().add_child(p)             # 1. Add to tree FIRST
-	p.global_position = global_position   # 2. THEN set global position
+	get_parent().add_child(p)
+	
+	# --- NEW: Use the muzzle marker if assigned ---
+	var fire_pos := global_position
+	if muzzle_marker != null and is_instance_valid(muzzle_marker):
+		fire_pos = muzzle_marker.global_position
+		
+	p.global_position = fire_pos
+	# ----------------------------------------------
+	
 	if p.has_method("launch"):
 		p.launch(target, damage)
-	# ------------------------------------
 
 func _flash_attack() -> void:
 	modulate = Color(1.3, 1.3, 0.9)

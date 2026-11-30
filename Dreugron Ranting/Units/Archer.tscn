@@ -4,13 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://bsbhw32n3p1p0" path="res://Dreugron Ranting/Projectiles/Arrow.tscn" id="2_dbskh"]
 [ext_resource type="Texture2D" uid="uid://dtrtgdi87bg4a" path="res://Dreugron Ranting/Asset/Archer.png" id="2_lhl4i"]
 
-[node name="Archer" type="Node2D" unique_id=857036524]
+[node name="Archer" type="Node2D" unique_id=857036524 node_paths=PackedStringArray("muzzle_marker")]
 script = ExtResource("1_lhl4i")
 attack_range = 300.0
 projectile_scene = ExtResource("2_dbskh")
+muzzle_marker = NodePath("Marker2D")
 hide_health_bar_when_full = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
-position = Vector2(0, -16)
-scale = Vector2(0.212, 0.196)
+position = Vector2(0, -56)
+scale = Vector2(0.51405615, 0.47525954)
 texture = ExtResource("2_lhl4i")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=568133116]
+position = Vector2(48, -56)

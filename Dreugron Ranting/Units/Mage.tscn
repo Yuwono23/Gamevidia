@@ -10,6 +10,6 @@ attack_range = 350.0
 projectile_scene = ExtResource("2_cg1wk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
-position = Vector2(0, -16)
-scale = Vector2(0.212, 0.196)
+position = Vector2(0, -56)
+scale = Vector2(0.4827586, 0.44632408)
 texture = ExtResource("2_ddjmq")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dp0ywa7nrmhhr"]
+
+[ext_resource type="Script" uid="uid://bgx7nlyqbfgmu" path="res://scripts/arrowRainArea.gd" id="1_3c2lo"]
+
+[node name="ArrowRainArea" type="Node2D" unique_id=1208539359]
+script = ExtResource("1_3c2lo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=212130116]
+offset_right = 260.0
+offset_bottom = 130.0
+color = Color(0.84263474, 3.5616756e-06, 4.813075e-07, 0.5058824)

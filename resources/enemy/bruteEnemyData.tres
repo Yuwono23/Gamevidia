@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://blaje2h81fkns"]
+
+[ext_resource type="Script" uid="uid://cxuud3rwmwo81" path="res://scripts/enemyData.gd" id="1_sw3tb"]
+
+[resource]
+script = ExtResource("1_sw3tb")
+enemyColor = Color(0.42542446, 0.27535436, 0.67789465, 1)
+visualSize = Vector2(72, 100)
+moveSpeed = 45.0
+attackDamage = 35.0
+attackRange = 65.0
+attackCooldown = 1.6
+metadata/_custom_type_script = "uid://cxuud3rwmwo81"

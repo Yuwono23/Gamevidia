@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://bwb70ijxchrl6"]
+
+[ext_resource type="PackedScene" uid="uid://bp20siqfl320p" path="res://scenes/enemyProjectile.tscn" id="1_d3jwy"]
+[ext_resource type="Script" uid="uid://cxuud3rwmwo81" path="res://scripts/enemyData.gd" id="2_1snie"]
+
+[resource]
+script = ExtResource("2_1snie")
+enemyColor = Color(0.70662326, 0.6528582, 0.6474665, 1)
+visualSize = Vector2(46, 70)
+maxHp = 75.0
+moveSpeed = 75.0
+attackDamage = 14.0
+attackRange = 340.0
+attackCooldown = 1.5
+isRanged = true
+projectileScene = ExtResource("1_d3jwy")
+metadata/_custom_type_script = "uid://cxuud3rwmwo81"

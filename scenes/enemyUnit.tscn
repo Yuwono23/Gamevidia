@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bxkh2411wk8g0"]
+
+[ext_resource type="Script" uid="uid://cra7lmy6s4bme" path="res://scripts/enemyUnit.gd" id="1_a66ay"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jbtsd"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rjekw"]
+
+[node name="EnemyBase" type="Node2D" unique_id=516306636]
+script = ExtResource("1_a66ay")
+
+[node name="visualRect" type="ColorRect" parent="." unique_id=1127468615]
+offset_left = -24.0
+offset_top = -72.0
+offset_right = 24.0
+mouse_filter = 2
+
+[node name="hpBar" type="ProgressBar" parent="." unique_id=244825624]
+offset_left = -26.0
+offset_top = -84.0
+offset_right = 26.0
+offset_bottom = -76.0
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_jbtsd")
+show_percentage = false
+
+[node name="hitArea" type="Area2D" parent="." unique_id=507702579]
+
+[node name="hitShape" type="CollisionShape2D" parent="hitArea" unique_id=964846063]
+shape = SubResource("RectangleShape2D_rjekw")
+debug_color = Color(0.94076556, 0.17814893, 0.4296405, 0.41960785)
+
+[node name="hitboxDebugOutline" type="ReferenceRect" parent="." unique_id=137988667]
+offset_left = -86.0
+offset_top = -49.0
+offset_right = -46.0
+offset_bottom = -9.0
+mouse_filter = 2
+border_color = Color(0.22744864, 0.37091425, 1, 1)
+border_width = 2.0
+editor_only = false

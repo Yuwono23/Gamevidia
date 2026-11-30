@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://d3tnlropfegvy"]
+
+[ext_resource type="Script" uid="uid://cxuud3rwmwo81" path="res://scripts/enemyData.gd" id="1_uclvd"]
+
+[resource]
+script = ExtResource("1_uclvd")
+visualSize = Vector2(40, 56)
+maxHp = 55.0
+moveSpeed = 165.0
+attackDamage = 10.0
+attackRange = 48.0
+attackCooldown = 0.8
+metadata/_custom_type_script = "uid://cxuud3rwmwo81"

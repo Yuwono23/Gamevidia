@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dq4ymjxmc3tiw"]
+
+[ext_resource type="Script" uid="uid://yb0rmgwjkh8q" path="res://scripts/playerCastle.gd" id="1_36w5s"]
+
+[node name="playerCastle" type="Node2D" unique_id=1536015050]
+script = ExtResource("1_36w5s")
+
+[node name="hpBar" type="ProgressBar" parent="." unique_id=1811801285]
+offset_left = -272.0
+offset_top = -315.0
+offset_right = 150.0
+offset_bottom = -293.0
+mouse_filter = 2
+show_percentage = false
+
+[node name="hpLabel" type="Label" parent="." unique_id=48053888]
+offset_left = -265.0
+offset_top = -342.0
+offset_right = 148.0
+offset_bottom = -318.0
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="castleVisual" type="ColorRect" parent="." unique_id=13639032]
+offset_left = -259.99994
+offset_top = -23.999939
+offset_right = 135.70047
+offset_bottom = 316.00006
+rotation = -0.6632251
+mouse_filter = 2
+color = Color(0.5137255, 0.45882353, 0.40784314, 1)

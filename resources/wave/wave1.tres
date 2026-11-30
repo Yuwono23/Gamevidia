@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WaveConfig" format=3 uid="uid://ci4h36ocuaxd3"]
+
+[ext_resource type="Script" uid="uid://cxuud3rwmwo81" path="res://scripts/enemyData.gd" id="1_gqlom"]
+[ext_resource type="Resource" uid="uid://5fftxq5t1ay2" path="res://resources/enemy/gruntEnemyData.tres" id="2_x8qja"]
+[ext_resource type="Resource" uid="uid://blaje2h81fkns" path="res://resources/enemy/bruteEnemyData.tres" id="3_te20r"]
+[ext_resource type="Script" uid="uid://cx0gni8j3s23x" path="res://scripts/waveConfig.gd" id="4_uo684"]
+
+[resource]
+script = ExtResource("4_uo684")
+minBatchCount = 7
+maxBatchCount = 8
+allowedEnemies = Array[ExtResource("1_gqlom")]([ExtResource("2_x8qja"), ExtResource("3_te20r")])
+metadata/_custom_type_script = "uid://cx0gni8j3s23x"

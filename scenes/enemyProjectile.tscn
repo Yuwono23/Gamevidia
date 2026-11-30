@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bp20siqfl320p"]
+
+[ext_resource type="Script" uid="uid://xajre1w0gnn" path="res://scripts/enemyProjectile.gd" id="1_8605l"]
+
+[node name="EnemyProjectile" type="Node2D" unique_id=1237510624]
+script = ExtResource("1_8605l")
+
+[node name="projectileVisual" type="ColorRect" parent="." unique_id=851883843]
+offset_right = 22.0
+offset_bottom = 4.0
+color = Color(0.70410466, 0.012458958, 1.92523e-07, 1)

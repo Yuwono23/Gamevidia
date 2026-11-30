@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bsbhw32n3p1p0"]
+
+[ext_resource type="Script" uid="uid://db6u275p5s0re" path="res://Dreugron Ranting/Scripts/Projectile/StraightProjectile.gd" id="1_a2xwc"]
+
+[node name="Arrow" type="Node2D" unique_id=1774598827]
+script = ExtResource("1_a2xwc")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1585076374]
+offset_top = -8.0
+offset_right = 32.0
+color = Color(1, 1, 0, 1)

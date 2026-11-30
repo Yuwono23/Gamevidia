@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://2qa8c03wdbj0"]
+
+[ext_resource type="Script" uid="uid://cl7keu1b3usdv" path="res://Dreugron Ranting/Scripts/Projectile/AoeProjectile.gd" id="1_yn654"]
+
+[node name="Fireball" type="Node2D" unique_id=1774598827]
+script = ExtResource("1_yn654")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1585076374]
+offset_top = -8.0
+offset_right = 32.0
+color = Color(1, 1, 0, 1)

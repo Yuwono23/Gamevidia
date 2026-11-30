@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://bhc51idmnqo1o"]
 
 [ext_resource type="Script" uid="uid://dubh3ujqj4rcf" path="res://Dreugron Ranting/Scripts/CombatUnit.gd" id="1_lhl4i"]
+[ext_resource type="PackedScene" uid="uid://bsbhw32n3p1p0" path="res://Dreugron Ranting/Projectiles/Arrow.tscn" id="2_dbskh"]
 [ext_resource type="Texture2D" uid="uid://dtrtgdi87bg4a" path="res://Dreugron Ranting/Asset/Archer.png" id="2_lhl4i"]
 
 [node name="Archer" type="Node2D" unique_id=857036524]
 script = ExtResource("1_lhl4i")
+attack_range = 300.0
+projectile_scene = ExtResource("2_dbskh")
 hide_health_bar_when_full = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]

@@ -5,6 +5,7 @@
 
 [node name="Knight" type="Node2D" unique_id=857036524]
 script = ExtResource("1_0in5t")
+attack_range = 60.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
 position = Vector2(8, -40)

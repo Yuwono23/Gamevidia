@@ -6,11 +6,16 @@ signal enemyDied(enemyNode: Node2D)
 @export var showHitboxDebug: bool = true
 
 var currentHp: float = 100.0
+var current_health: float:
+	get:
+		return currentHp
+
 var attackTimer: float = 0.0
 var playerCastleNode: Node2D = null
 var castleStopOffsetX: float = 85.0
 var defaultColor: Color = Color.CRIMSON
 var isOneHitMode: bool = false
+var isDying: bool = false
 
 @onready var visualRect: ColorRect = $visualRect
 @onready var hitboxDebugOutline: ReferenceRect = $hitboxDebugOutline
@@ -26,29 +31,26 @@ func _ready() -> void:
 		currentHp = data.maxHp
 		defaultColor = data.enemyColor
 
-		# 1. Atur ukuran dan posisi visual tubuh (pivot kaki di 0,0)
+		visualRect.visible = true
 		visualRect.color = defaultColor
 		visualRect.size = data.visualSize
 		visualRect.position = Vector2(-data.visualSize.x * 0.5, -data.visualSize.y)
 
-		# 2. Atur garis outline debug agar pas membungkus tubuh monster
 		hitboxDebugOutline.size = data.visualSize
 		hitboxDebugOutline.position = Vector2(-data.visualSize.x * 0.5, -data.visualSize.y)
 
-		# 3. Atur CollisionShape2D fisik
 		if is_instance_valid(hitShape):
 			var rectShape: RectangleShape2D = RectangleShape2D.new()
 			rectShape.size = data.visualSize
 			hitShape.shape = rectShape
 			hitShape.position = Vector2(0.0, -data.visualSize.y * 0.5)
 
-		# 4. Atur posisi HP Bar tepat di atas kepala
 		hpBar.position = Vector2(-26.0, -data.visualSize.y - 12.0)
 		hpBar.max_value = data.maxHp
 		hpBar.value = currentHp
 
 func _process(delta: float) -> void:
-	if not data or currentHp <= 0.0:
+	if not data or isDying or currentHp <= 0.0:
 		return
 
 	attackTimer = max(0.0, attackTimer - delta)
@@ -83,6 +85,9 @@ func _process(delta: float) -> void:
 			global_position.x -= data.moveSpeed * delta
 
 func performAttack(target: Node2D) -> void:
+	if not is_instance_valid(target):
+		return
+
 	if data.isRanged and data.projectileScene:
 		var projectile: Node2D = data.projectileScene.instantiate()
 		get_parent().add_child(projectile)
@@ -90,17 +95,24 @@ func performAttack(target: Node2D) -> void:
 		var hitOffset: Vector2 = Vector2(45.0, -90.0) if target == playerCastleNode else Vector2(0.0, -32.0)
 		projectile.setup(target, hitOffset, data.attackDamage)
 	else:
-		if target.has_method("takeDamage"):
+		if target.has_method("take_damage"):
+			target.take_damage(data.attackDamage)
+		elif target.has_method("takeDamage"):
 			target.takeDamage(data.attackDamage)
 
 func findBestPlayerUnit() -> Node2D:
-	var units: Array[Node] = get_tree().get_nodes_in_group("playerUnits")
+	var units: Array[Node] = get_tree().get_nodes_in_group("player_units")
+	if units.is_empty():
+		units = get_tree().get_nodes_in_group("playerUnits")
+
 	var bestUnit: Node2D = null
 	var bestScore: float = INF
 	var detectRangeX: float = max(240.0, data.attackRange + 120.0)
 
 	for unit in units:
 		if not is_instance_valid(unit):
+			continue
+		if unit.get("current_health") != null and unit.current_health <= 0.0:
 			continue
 		var dx: float = global_position.x - unit.global_position.x
 		if dx < -35.0 or dx > detectRangeX:
@@ -118,14 +130,14 @@ func getCenterPosition() -> Vector2:
 	return global_position + Vector2(0.0, -halfHeight)
 
 func isPointInsideHitbox(worldPoint: Vector2) -> bool:
-	if not data:
+	if isDying or not data:
 		return false
 	var rectPos: Vector2 = global_position + Vector2(-data.visualSize.x * 0.5, -data.visualSize.y)
 	var bodyRect: Rect2 = Rect2(rectPos, data.visualSize)
 	return bodyRect.has_point(worldPoint)
 
 func setOneHitMode() -> void:
-	if currentHp <= 0.0:
+	if isDying or currentHp <= 0.0:
 		return
 	isOneHitMode = true
 	currentHp = 1.0
@@ -133,8 +145,11 @@ func setOneHitMode() -> void:
 	defaultColor = Color(0.85, 0.85, 0.45, 1.0)
 	visualRect.color = defaultColor
 
+func take_damage(amount: float) -> void:
+	takeDamage(amount)
+
 func takeDamage(amount: float) -> void:
-	if currentHp <= 0.0:
+	if isDying or currentHp <= 0.0:
 		return
 
 	if isOneHitMode:
@@ -146,11 +161,22 @@ func takeDamage(amount: float) -> void:
 	playHitFlash()
 
 	if currentHp <= 0.0:
-		enemyDied.emit(self)
-		queue_free()
+		die()
+
+func die() -> void:
+	isDying = true
+	remove_from_group("enemies")
+	hpBar.visible = false
+	hitboxDebugOutline.visible = false
+
+	if is_instance_valid(hitShape):
+		hitShape.set_deferred("disabled", true)
+
+	enemyDied.emit(self)
+	queue_free()
 
 func playHitFlash() -> void:
 	visualRect.color = Color.WHITE
 	await get_tree().create_timer(0.07).timeout
-	if is_instance_valid(visualRect):
+	if is_instance_valid(visualRect) and not isDying:
 		visualRect.color = defaultColor

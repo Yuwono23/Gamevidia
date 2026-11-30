@@ -13,7 +13,6 @@ func setup(target: Node2D, hitOffset: Vector2, projectileDamage: float) -> void:
 
 func _process(delta: float) -> void:
 	if is_instance_valid(targetNode):
-		# Jika target adalah kastil, arahkan ke dinding depan kastil
 		var offset: Vector2 = Vector2(45.0, -90.0) if targetNode.name == "playerCastle" else Vector2(0.0, -32.0)
 		targetPos = targetNode.global_position + offset
 
@@ -22,6 +21,9 @@ func _process(delta: float) -> void:
 	global_position += direction * speed * delta
 
 	if global_position.distance_to(targetPos) <= 18.0:
-		if is_instance_valid(targetNode) and targetNode.has_method("takeDamage"):
-			targetNode.takeDamage(damage)
+		if is_instance_valid(targetNode):
+			if targetNode.has_method("take_damage"):
+				targetNode.take_damage(damage)
+			elif targetNode.has_method("takeDamage"):
+				targetNode.takeDamage(damage)
 		queue_free()

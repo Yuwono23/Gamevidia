@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://qkfcdafr867e"]
+
+[ext_resource type="Script" uid="uid://cisb8yvmdu6rb" path="res://Dreugron Ranting/Scripts/DeployButton.gd" id="1_lsxkh"]
+[ext_resource type="Script" uid="uid://b6tx1f7mya7p0" path="res://Dreugron Ranting/Scripts/UI/RadialCooldown.gd" id="2_2y3ll"]
+
+[node name="DeployButton" type="Button" unique_id=588892710]
+custom_minimum_size = Vector2(90, 120)
+clip_contents = true
+script = ExtResource("1_lsxkh")
+
+[node name="RadialCooldown" type="Control" parent="." unique_id=1631848919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -82.66667
+offset_right = 62.0
+offset_bottom = 82.66667
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_2y3ll")
+
+[node name="QueueLabel" type="Label" parent="." unique_id=1230371769]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 32.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 0, 1)

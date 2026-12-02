@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://d0yfqx2y31jdc"]
 
-[ext_resource type="Script" uid="uid://dqkh2ymhdawp2" path="res://Dreugron Ranting/Scripts/UnitData.gd" id="1_o7ucq"]
-[ext_resource type="PackedScene" uid="uid://5pcxsi2d21om" path="res://Dreugron Ranting/Units/Mage.tscn" id="2_7c6k7"]
+[ext_resource type="Script" uid="uid://dqkh2ymhdawp2" path="res://Dreugron Ranting/Scripts/Unit/UnitData.gd" id="1_o7ucq"]
+[ext_resource type="PackedScene" uid="uid://5pcxsi2d21om" path="res://Dreugron Ranting/Units/Trained Unit/Mage.tscn" id="2_7c6k7"]
 
 [resource]
 script = ExtResource("1_o7ucq")

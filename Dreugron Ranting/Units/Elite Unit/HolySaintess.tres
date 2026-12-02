@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://u2bwatwt538n"]
+
+[ext_resource type="Script" uid="uid://dqkh2ymhdawp2" path="res://Dreugron Ranting/Scripts/Unit/UnitData.gd" id="1_fibji"]
+
+[resource]
+script = ExtResource("1_fibji")
+display_name = "Holy Saintess"
+cost = 50.0
+cooldown = 15.0
+role = &"support"
+manpower_cost = 50.0
+required_manpower_threshold = 800.0
+metadata/_custom_type_script = "uid://dqkh2ymhdawp2"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://bn4d38566lesu"]
+
+[ext_resource type="Script" uid="uid://dqkh2ymhdawp2" path="res://Dreugron Ranting/Scripts/Unit/UnitData.gd" id="1_epp5n"]
+
+[resource]
+script = ExtResource("1_epp5n")
+display_name = "Elite Marksman"
+cost = 30.0
+cooldown = 7.0
+role = &"ranged"
+max_health = 150.0
+manpower_cost = 20.0
+required_manpower_threshold = 850.0
+metadata/_custom_type_script = "uid://dqkh2ymhdawp2"

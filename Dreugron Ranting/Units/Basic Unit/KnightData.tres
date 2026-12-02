@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dsjmswv6xgt6x"]
+
+[ext_resource type="Script" uid="uid://dqkh2ymhdawp2" path="res://Dreugron Ranting/Scripts/Unit/UnitData.gd" id="1_beusi"]
+[ext_resource type="PackedScene" uid="uid://bhn02kjlfms1j" path="res://Dreugron Ranting/Units/Basic Unit/Knight.tscn" id="2_qot0b"]
+
+[resource]
+script = ExtResource("1_beusi")
+display_name = "Knight"
+unit_scene = ExtResource("2_qot0b")
+cost = 10.0
+metadata/_custom_type_script = "uid://dqkh2ymhdawp2"

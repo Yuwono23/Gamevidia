@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bhn02kjlfms1j"]
 
-[ext_resource type="Script" uid="uid://dubh3ujqj4rcf" path="res://Dreugron Ranting/Scripts/CombatUnit.gd" id="1_5jdfh"]
-[ext_resource type="Texture2D" uid="uid://csrj7ytt5hrl5" path="res://Dreugron Ranting/Asset/Orang.png" id="2_5jdfh"]
+[ext_resource type="Script" uid="uid://dubh3ujqj4rcf" path="res://Dreugron Ranting/Scripts/Unit/CombatUnit.gd" id="1_i12n2"]
+[ext_resource type="Texture2D" uid="uid://csrj7ytt5hrl5" path="res://Dreugron Ranting/Asset/Orang.png" id="2_8swen"]
 
 [node name="Knight" type="Node2D" unique_id=857036524]
-script = ExtResource("1_5jdfh")
+script = ExtResource("1_i12n2")
 attack_range = 55.0
 can_chase = true
 chase_range = 90.0
@@ -13,4 +13,4 @@ show_chase_telegraph = false
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208581482]
 position = Vector2(-8.000001, -48)
 scale = Vector2(0.49921513, 0.4615385)
-texture = ExtResource("2_5jdfh")
+texture = ExtResource("2_8swen")

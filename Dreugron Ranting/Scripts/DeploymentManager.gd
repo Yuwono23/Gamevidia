@@ -17,6 +17,9 @@ func _ready() -> void:
 	for line in defense_lines:
 		if line != null:
 			line.occupancy_changed.connect(_on_line_occupancy_changed)
+			
+	# NEW: Listen to manpower changes to purge the queue if we cross a threshold
+	ManpowerManager.manpower_changed.connect(_on_manpower_changed)
 
 func _process(delta: float) -> void:
 	for key in _cooldowns.keys():
@@ -41,8 +44,7 @@ func line_for_unit(data: UnitData) -> DefenseLine:
 			return line
 	return null
 
-# --- queue API ---
-
+# --- Queue API ---
 func get_queue() -> Array[UnitData]:
 	return _queue.duplicate()
 
@@ -59,10 +61,8 @@ func count_queued(data: UnitData) -> int:
 func clear_queue() -> void:
 	if _queue.is_empty():
 		return
-	var refund := 0.0
 	for data in _queue:
-		refund += data.cost
-	EnergyManager.add_energy(refund)
+		EnergyManager.add_energy(data.cost)
 	_queue.clear()
 	queue_changed.emit(_queue.duplicate())
 
@@ -74,17 +74,23 @@ func cancel_queued_at(index: int) -> void:
 	_queue.remove_at(index)
 	queue_changed.emit(_queue.duplicate())
 
-# --- deployment ---
+func cancel_last_queued(data: UnitData) -> bool:
+	for i in range(_queue.size() - 1, -1, -1):
+		if _queue[i] == data:
+			cancel_queued_at(i)
+			return true
+	return false
 
+# --- Deployment ---
 func try_deploy(data: UnitData) -> bool:
 	if data == null or data.unit_scene == null:
 		push_error("try_deploy: UnitData or unit_scene missing")
 		return false
+		
 	if is_on_cooldown(data):
 		deployment_failed.emit(data, "on_cooldown")
 		return false
-
-	# --- NEW: Manpower Threshold Check ---
+		
 	if ManpowerManager.current_manpower < data.required_manpower_threshold:
 		deployment_failed.emit(data, "locked_out")
 		return false
@@ -94,29 +100,26 @@ func try_deploy(data: UnitData) -> bool:
 		push_error("No defense line configured for role: %s" % data.role)
 		deployment_failed.emit(data, "no_line")
 		return false
+
+	if not EnergyManager.spend(data.cost):
+		deployment_failed.emit(data, "not_enough_energy")
+		return false
+		
+	_cooldowns[data] = data.cooldown
+
 	if not line.has_free_slot():
 		_queue.append(data)
 		queue_changed.emit(_queue.duplicate())
 		deployment_queued.emit(data)
 		return true
-		
-	if not EnergyManager.spend(data.cost):
-		deployment_failed.emit(data, "not_enough_energy")
-		return false
-		
-	# --- NEW: Spend Manpower ---
-	if not ManpowerManager.spend(data.manpower_cost):
-		# Refund energy if manpower fails (shouldn't happen if threshold is set right, but safe)
-		EnergyManager.add_energy(data.cost)
-		deployment_failed.emit(data, "not_enough_manpower")
-		return false
 
-	_cooldowns[data] = data.cooldown
 	_spawn_unit(data, line)
 	return true
 
 func _spawn_unit(data: UnitData, line: DefenseLine) -> void:
-	_cooldowns[data] = data.cooldown
+	# Spend manpower on spawn. This will emit manpower_changed!
+	ManpowerManager.spend(data.manpower_cost)
+
 	var unit := data.unit_scene.instantiate()
 	var target_parent: Node = unit_container if unit_container != null else get_parent()
 	target_parent.add_child(unit)
@@ -132,10 +135,8 @@ func _spawn_unit(data: UnitData, line: DefenseLine) -> void:
 
 	unit_deployed.emit(unit, data)
 
-# --- queue processing ---
-
+# --- Queue processing ---
 func _on_line_occupancy_changed(_occupied: int, _capacity: int) -> void:
-	# Deferred so we don't recurse when _spawn_unit reserves a slot.
 	_process_queue.call_deferred()
 
 func _process_queue() -> void:
@@ -145,11 +146,42 @@ func _process_queue() -> void:
 	var deployed := 0
 	for data in _queue:
 		var line := line_for_unit(data)
-		if line != null and line.has_free_slot():
+		# Check if manpower crossed the threshold before spawning from queue
+		if ManpowerManager.current_manpower < data.required_manpower_threshold:
+			# Refund energy, drop from queue
+			EnergyManager.add_energy(data.cost)
+			deployment_failed.emit(data, "locked_out")
+		elif line != null and line.has_free_slot():
 			_spawn_unit(data, line)
 			deployed += 1
 		else:
 			remaining.append(data)
-	if deployed > 0:
+			
+	if deployed > 0 or remaining.size() != _queue.size():
+		_queue = remaining
+		queue_changed.emit(_queue.duplicate())
+
+# --- NEW: Purge Queue on Manpower Drop ---
+func _on_manpower_changed(_current: float, _maximum: float) -> void:
+	# Defer so we don't modify the queue while _process_queue or _spawn_unit is running
+	_purge_locked_queue.call_deferred()
+
+func _purge_locked_queue() -> void:
+	if _queue.is_empty():
+		return
+		
+	var remaining: Array[UnitData] = []
+	var purged := false
+	
+	for data in _queue:
+		if ManpowerManager.current_manpower < data.required_manpower_threshold:
+			# The threshold was crossed! Cancel the order and refund Energy.
+			EnergyManager.add_energy(data.cost)
+			deployment_failed.emit(data, "locked_out")
+			purged = true
+		else:
+			remaining.append(data)
+			
+	if purged:
 		_queue = remaining
 		queue_changed.emit(_queue.duplicate())

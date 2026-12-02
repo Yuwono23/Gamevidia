@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cisb8yvmdu6rb" path="res://Dreugron Ranting/Scripts/DeployButton.gd" id="3_n5cns"]
 [ext_resource type="Resource" uid="uid://dsjmswv6xgt6x" path="res://Dreugron Ranting/Units/KnightData.tres" id="4_y176u"]
 [ext_resource type="Resource" uid="uid://d0yfqx2y31jdc" path="res://Dreugron Ranting/Units/MageData.tres" id="6_cw5yg"]
+[ext_resource type="Script" uid="uid://b6tpox6q58jcv" path="res://Dreugron Ranting/manpower_bar.gd" id="6_sa88h"]
 [ext_resource type="Resource" uid="uid://baon8bkw4jdqq" path="res://Dreugron Ranting/Units/TankData.tres" id="7_id1yv"]
 [ext_resource type="Resource" uid="uid://c7h6bbe1hhvnx" path="res://Dreugron Ranting/Units/ArcherData.tres" id="8_ghyn7"]
 [ext_resource type="Script" uid="uid://hgu8io3c27ou" path="res://Dreugron Ranting/Scripts/Debug/DebugControls.gd" id="11_1okog"]
@@ -34,6 +35,7 @@ y_sort_enabled = true
 position = Vector2(162, 746)
 
 [node name="DefenseLine" type="Node2D" parent="." unique_id=440993629]
+visible = false
 position = Vector2(160, 744)
 script = ExtResource("1_t3hl4")
 front_x = 700.0
@@ -43,6 +45,7 @@ max_ranks = 5
 depth_spread = 50.0
 
 [node name="DefenseLine2" type="Node2D" parent="." unique_id=1843489420]
+visible = false
 position = Vector2(160, 744)
 script = ExtResource("1_t3hl4")
 role = &"ranged"
@@ -70,10 +73,28 @@ offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="EnergyBar" type="ProgressBar" parent="UI/HBoxContainer" unique_id=231374268]
-custom_minimum_size = Vector2(150, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer" unique_id=1951200723]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/VBoxContainer" unique_id=602905217]
+layout_mode = 2
+text = "Energy"
+
+[node name="EnergyBar" type="ProgressBar" parent="UI/HBoxContainer/VBoxContainer" unique_id=231374268]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 script = ExtResource("2_y176u")
+
+[node name="Label2" type="Label" parent="UI/HBoxContainer/VBoxContainer" unique_id=1072370143]
+layout_mode = 2
+text = "Manpower"
+
+[node name="EnergyBar2" type="ProgressBar" parent="UI/HBoxContainer/VBoxContainer" unique_id=1009523146]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+max_value = 1000.0
+script = ExtResource("6_sa88h")
 
 [node name="Button" type="Button" parent="UI/HBoxContainer" unique_id=1391109483 node_paths=PackedStringArray("deployment_manager")]
 custom_minimum_size = Vector2(70, 100)

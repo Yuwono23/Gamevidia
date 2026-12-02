@@ -8,7 +8,7 @@
 script = ExtResource("1_cjyx1")
 attack_range = 1000.0
 attack_interval = 7.0
-damage = 50.0
+damage = 25.0
 projectile_scene = ExtResource("2_cjyx1")
 muzzle_marker = NodePath("Marker2D")
 hide_health_bar_when_full = false

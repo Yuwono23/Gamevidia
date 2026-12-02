@@ -84,24 +84,34 @@ func try_deploy(data: UnitData) -> bool:
 		deployment_failed.emit(data, "on_cooldown")
 		return false
 
+	# --- NEW: Manpower Threshold Check ---
+	if ManpowerManager.current_manpower < data.required_manpower_threshold:
+		deployment_failed.emit(data, "locked_out")
+		return false
+
 	var line := line_for_unit(data)
 	if line == null:
 		push_error("No defense line configured for role: %s" % data.role)
 		deployment_failed.emit(data, "no_line")
 		return false
-	if not EnergyManager.spend(data.cost):
-		deployment_failed.emit(data, "not_enough_energy")
-		return false
-
-	# Energy spent and cooldown committed regardless of queue vs immediate.
-	
-
 	if not line.has_free_slot():
 		_queue.append(data)
 		queue_changed.emit(_queue.duplicate())
 		deployment_queued.emit(data)
 		return true
+		
+	if not EnergyManager.spend(data.cost):
+		deployment_failed.emit(data, "not_enough_energy")
+		return false
+		
+	# --- NEW: Spend Manpower ---
+	if not ManpowerManager.spend(data.manpower_cost):
+		# Refund energy if manpower fails (shouldn't happen if threshold is set right, but safe)
+		EnergyManager.add_energy(data.cost)
+		deployment_failed.emit(data, "not_enough_manpower")
+		return false
 
+	_cooldowns[data] = data.cooldown
 	_spawn_unit(data, line)
 	return true
 

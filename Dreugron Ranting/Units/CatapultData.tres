@@ -10,4 +10,6 @@ unit_scene = ExtResource("2_7ahqu")
 cost = 50.0
 cooldown = 10.0
 role = &"ranged"
+manpower_cost = 30.0
+required_manpower_threshold = 900.0
 metadata/_custom_type_script = "uid://dqkh2ymhdawp2"
